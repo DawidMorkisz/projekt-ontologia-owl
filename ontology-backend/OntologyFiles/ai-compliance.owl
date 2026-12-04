@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <rdf:RDF xmlns="http://example.org/ai-compliance#"
      xml:base="http://example.org/ai-compliance"
      xmlns:owl="http://www.w3.org/2002/07/owl#"
@@ -6,114 +6,1001 @@
      xmlns:xml="http://www.w3.org/XML/1998/namespace"
      xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
-    <owl:Ontology rdf:about="http://example.org/ai-compliance"/>
+    <owl:Ontology rdf:about="http://example.org/ai-compliance">
+        <rdfs:label xml:lang="pl">Ontologia zgodności systemów AI z AI Act i RODO</rdfs:label>
+        <rdfs:comment xml:lang="pl">Wersja 2: obszary zastosowań (Załącznik III), kategorie danych, role (dostawca/podmiot stosujący) oraz powiązania Regulation, Article i Obligation. Daty stosowania odzwierciedlają Digital Omnibus on AI (do weryfikacji z tekstem aktu).</rdfs:comment>
+    </owl:Ontology>
+
+    <!-- CLASSES -->
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#AISystem">
+        <rdfs:label xml:lang="pl">System AI</rdfs:label>
+        <rdfs:comment xml:lang="pl">System sztucznej inteligencji podlegający ocenie zgodności.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#RiskCategory">
+        <rdfs:label xml:lang="pl">Kategoria ryzyka</rdfs:label>
+        <rdfs:comment xml:lang="pl">Klasyfikacja poziomu ryzyka systemu AI zgodnie z AI Act.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#UnacceptableRisk">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#RiskCategory"/>
+        <rdfs:label xml:lang="pl">Ryzyko niedopuszczalne</rdfs:label>
+        <rdfs:comment xml:lang="pl">Praktyki zakazane w UE (art. 5 AI Act).</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#HighRisk">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#RiskCategory"/>
+        <rdfs:label xml:lang="pl">Wysokie ryzyko</rdfs:label>
+        <rdfs:comment xml:lang="pl">Systemy wysokiego ryzyka (Załącznik III oraz Załącznik I AI Act).</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#LimitedRisk">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#RiskCategory"/>
+        <rdfs:label xml:lang="pl">Ograniczone ryzyko</rdfs:label>
+        <rdfs:comment xml:lang="pl">Systemy objęte obowiązkami przejrzystości (art. 50 AI Act).</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#MinimalRisk">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#RiskCategory"/>
+        <rdfs:label xml:lang="pl">Minimalne ryzyko</rdfs:label>
+        <rdfs:comment xml:lang="pl">Systemy bez dodatkowych obowiązków wiążących w AI Act.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#Domain">
+        <rdfs:label xml:lang="pl">Obszar zastosowania</rdfs:label>
+        <rdfs:comment xml:lang="pl">Obszar, w którym system AI jest używany. Od obszaru zależy kategoria ryzyka.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#ProhibitedPractice">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#Domain"/>
+        <rdfs:label xml:lang="pl">Praktyka zakazana</rdfs:label>
+        <rdfs:comment xml:lang="pl">Obszary objęte zakazem z art. 5 AI Act.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#AnnexIIIDomain">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#Domain"/>
+        <rdfs:label xml:lang="pl">Obszar z Załącznika III</rdfs:label>
+        <rdfs:comment xml:lang="pl">Obszary systemów wysokiego ryzyka wymienione w Załączniku III AI Act.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#AnnexIDomain">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#Domain"/>
+        <rdfs:label xml:lang="pl">Obszar z Załącznika I</rdfs:label>
+        <rdfs:comment xml:lang="pl">Produkty objęte unijnym prawodawstwem sektorowym z Załącznika I (art. 6 ust. 1).</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#TransparencyDomain">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#Domain"/>
+        <rdfs:label xml:lang="pl">Obszar przejrzystości</rdfs:label>
+        <rdfs:comment xml:lang="pl">Obszary z obowiązkami przejrzystości z art. 50 AI Act.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#GeneralDomain">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#Domain"/>
+        <rdfs:label xml:lang="pl">Obszar ogólny</rdfs:label>
+        <rdfs:comment xml:lang="pl">Pozostałe zastosowania bez szczególnych obowiązków w AI Act.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#DataCategory">
+        <rdfs:label xml:lang="pl">Kategoria danych</rdfs:label>
+        <rdfs:comment xml:lang="pl">Rodzaj danych przetwarzanych przez system AI.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#NonPersonalData">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#DataCategory"/>
+        <rdfs:label xml:lang="pl">Dane nieosobowe</rdfs:label>
+        <rdfs:comment xml:lang="pl">Dane niebędące danymi osobowymi lub zanonimizowane.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#PersonalData">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#DataCategory"/>
+        <rdfs:label xml:lang="pl">Dane osobowe</rdfs:label>
+        <rdfs:comment xml:lang="pl">Dane osobowe w rozumieniu art. 4 pkt 1 RODO.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#SpecialCategoryData">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#PersonalData"/>
+        <rdfs:label xml:lang="pl">Dane szczególnych kategorii</rdfs:label>
+        <rdfs:comment xml:lang="pl">Dane z art. 9 RODO (podlegają zaostrzonym wymogom).</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#BiometricData">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#SpecialCategoryData"/>
+        <rdfs:label xml:lang="pl">Dane biometryczne</rdfs:label>
+        <rdfs:comment xml:lang="pl">Dane biometryczne służące do jednoznacznej identyfikacji osoby.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#HealthData">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#SpecialCategoryData"/>
+        <rdfs:label xml:lang="pl">Dane dotyczące zdrowia</rdfs:label>
+        <rdfs:comment xml:lang="pl">Dane o stanie zdrowia fizycznego lub psychicznego.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#Role">
+        <rdfs:label xml:lang="pl">Rola w łańcuchu AI</rdfs:label>
+        <rdfs:comment xml:lang="pl">Rola organizacji względem systemu AI. Od roli zależy zakres obowiązków w AI Act.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#Regulation">
+        <rdfs:label xml:lang="pl">Akt prawny</rdfs:label>
+        <rdfs:comment xml:lang="pl">Akt prawny: AI Act lub RODO.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#LegalProvision">
+        <rdfs:label xml:lang="pl">Przepis</rdfs:label>
+        <rdfs:comment xml:lang="pl">Przepis aktu prawnego.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#Article">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#LegalProvision"/>
+        <rdfs:label xml:lang="pl">Artykuł</rdfs:label>
+        <rdfs:comment xml:lang="pl">Artykuł aktu prawnego.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#AnnexPoint">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#LegalProvision"/>
+        <rdfs:label xml:lang="pl">Załącznik / punkt załącznika</rdfs:label>
+        <rdfs:comment xml:lang="pl">Załącznik lub jego punkt.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#Obligation">
+        <rdfs:label xml:lang="pl">Obowiązek</rdfs:label>
+        <rdfs:comment xml:lang="pl">Wymóg prawny lub organizacyjny wynikający z AI Act lub RODO.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#AIActObligation">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#Obligation"/>
+        <rdfs:label xml:lang="pl">Obowiązek z AI Act</rdfs:label>
+        <rdfs:comment xml:lang="pl">Obowiązek wynikający z rozporządzenia (UE) 2024/1689.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#GDPRObligation">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#Obligation"/>
+        <rdfs:label xml:lang="pl">Obowiązek z RODO</rdfs:label>
+        <rdfs:comment xml:lang="pl">Obowiązek wynikający z rozporządzenia (UE) 2016/679.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#ProhibitedSystem">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#AISystem"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/ai-compliance#AISystem"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/ai-compliance#hasDomain"/>
+                        <owl:someValuesFrom rdf:resource="http://example.org/ai-compliance#ProhibitedPractice"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:label xml:lang="pl">System zakazany</rdfs:label>
+        <rdfs:comment xml:lang="pl">AISystem and (hasDomain some ProhibitedPractice)</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#HighRiskSystem">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#AISystem"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/ai-compliance#AISystem"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/ai-compliance#hasDomain"/>
+                        <owl:someValuesFrom><owl:Class><owl:unionOf rdf:parseType="Collection"><rdf:Description rdf:about="http://example.org/ai-compliance#AnnexIIIDomain"/><rdf:Description rdf:about="http://example.org/ai-compliance#AnnexIDomain"/></owl:unionOf></owl:Class></owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:label xml:lang="pl">System wysokiego ryzyka</rdfs:label>
+        <rdfs:comment xml:lang="pl">AISystem and (hasDomain some (AnnexIIIDomain or AnnexIDomain))</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#LimitedRiskSystem">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#AISystem"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/ai-compliance#AISystem"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/ai-compliance#hasDomain"/>
+                        <owl:someValuesFrom rdf:resource="http://example.org/ai-compliance#TransparencyDomain"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:label xml:lang="pl">System ograniczonego ryzyka</rdfs:label>
+        <rdfs:comment xml:lang="pl">AISystem and (hasDomain some TransparencyDomain)</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="http://example.org/ai-compliance#MinimalRiskSystem">
+        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#AISystem"/>
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://example.org/ai-compliance#AISystem"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://example.org/ai-compliance#hasDomain"/>
+                        <owl:someValuesFrom rdf:resource="http://example.org/ai-compliance#GeneralDomain"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:label xml:lang="pl">System minimalnego ryzyka</rdfs:label>
+        <rdfs:comment xml:lang="pl">AISystem and (hasDomain some GeneralDomain)</rdfs:comment>
+    </owl:Class>
+
+    <owl:AllDisjointClasses>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://example.org/ai-compliance#UnacceptableRisk"/>
+            <rdf:Description rdf:about="http://example.org/ai-compliance#HighRisk"/>
+            <rdf:Description rdf:about="http://example.org/ai-compliance#LimitedRisk"/>
+            <rdf:Description rdf:about="http://example.org/ai-compliance#MinimalRisk"/>
+        </owl:members>
+    </owl:AllDisjointClasses>
+
+    <owl:AllDisjointClasses>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://example.org/ai-compliance#ProhibitedPractice"/>
+            <rdf:Description rdf:about="http://example.org/ai-compliance#AnnexIIIDomain"/>
+            <rdf:Description rdf:about="http://example.org/ai-compliance#AnnexIDomain"/>
+            <rdf:Description rdf:about="http://example.org/ai-compliance#TransparencyDomain"/>
+            <rdf:Description rdf:about="http://example.org/ai-compliance#GeneralDomain"/>
+        </owl:members>
+    </owl:AllDisjointClasses>
+
+    <owl:AllDisjointClasses>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://example.org/ai-compliance#AIActObligation"/>
+            <rdf:Description rdf:about="http://example.org/ai-compliance#GDPRObligation"/>
+        </owl:members>
+    </owl:AllDisjointClasses>
+
+    <owl:AllDisjointClasses>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://example.org/ai-compliance#Article"/>
+            <rdf:Description rdf:about="http://example.org/ai-compliance#AnnexPoint"/>
+        </owl:members>
+    </owl:AllDisjointClasses>
+
+    <owl:AllDisjointClasses>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://example.org/ai-compliance#AISystem"/>
+            <rdf:Description rdf:about="http://example.org/ai-compliance#RiskCategory"/>
+            <rdf:Description rdf:about="http://example.org/ai-compliance#Domain"/>
+            <rdf:Description rdf:about="http://example.org/ai-compliance#DataCategory"/>
+            <rdf:Description rdf:about="http://example.org/ai-compliance#Role"/>
+            <rdf:Description rdf:about="http://example.org/ai-compliance#Regulation"/>
+            <rdf:Description rdf:about="http://example.org/ai-compliance#LegalProvision"/>
+            <rdf:Description rdf:about="http://example.org/ai-compliance#Obligation"/>
+        </owl:members>
+    </owl:AllDisjointClasses>
 
     <!-- OBJECT PROPERTIES -->
+
+    <owl:ObjectProperty rdf:about="http://example.org/ai-compliance#hasDomain">
+        <rdfs:domain rdf:resource="http://example.org/ai-compliance#AISystem"/>
+        <rdfs:range rdf:resource="http://example.org/ai-compliance#Domain"/>
+        <rdfs:label xml:lang="pl">ma obszar zastosowania</rdfs:label>
+        <rdfs:comment xml:lang="pl">Obszar, w którym działa system AI.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://example.org/ai-compliance#usesData">
+        <rdfs:domain rdf:resource="http://example.org/ai-compliance#AISystem"/>
+        <rdfs:range rdf:resource="http://example.org/ai-compliance#DataCategory"/>
+        <rdfs:label xml:lang="pl">przetwarza dane</rdfs:label>
+        <rdfs:comment xml:lang="pl">Rodzaj danych przetwarzanych przez system AI.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://example.org/ai-compliance#hasRole">
+        <rdfs:domain rdf:resource="http://example.org/ai-compliance#AISystem"/>
+        <rdfs:range rdf:resource="http://example.org/ai-compliance#Role"/>
+        <rdfs:label xml:lang="pl">rola organizacji</rdfs:label>
+        <rdfs:comment xml:lang="pl">Rola organizacji względem systemu (dostawca / podmiot stosujący).</rdfs:comment>
+    </owl:ObjectProperty>
+
     <owl:ObjectProperty rdf:about="http://example.org/ai-compliance#hasRiskCategory">
         <rdfs:domain rdf:resource="http://example.org/ai-compliance#AISystem"/>
         <rdfs:range rdf:resource="http://example.org/ai-compliance#RiskCategory"/>
-        <rdfs:comment>Przypisuje systemowi AI kategorię ryzyka według AI Act.</rdfs:comment>
+        <rdfs:label xml:lang="pl">ma kategorię ryzyka</rdfs:label>
+        <rdfs:comment xml:lang="pl">Kategoria ryzyka systemu AI według AI Act (wynik wnioskowania).</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://example.org/ai-compliance#impliesRisk">
+        <rdfs:domain rdf:resource="http://example.org/ai-compliance#Domain"/>
+        <rdfs:range rdf:resource="http://example.org/ai-compliance#RiskCategory"/>
+        <rdfs:label xml:lang="pl">implikuje ryzyko</rdfs:label>
+        <rdfs:comment xml:lang="pl">Kategoria ryzyka wynikająca z obszaru zastosowania.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="http://example.org/ai-compliance#legalBasis">
+        <rdfs:domain rdf:resource="http://example.org/ai-compliance#Domain"/>
+        <rdfs:range rdf:resource="http://example.org/ai-compliance#LegalProvision"/>
+        <rdfs:label xml:lang="pl">podstawa prawna</rdfs:label>
+        <rdfs:comment xml:lang="pl">Przepis, z którego wynika klasyfikacja obszaru.</rdfs:comment>
     </owl:ObjectProperty>
 
     <owl:ObjectProperty rdf:about="http://example.org/ai-compliance#requiresObligation">
         <rdfs:domain rdf:resource="http://example.org/ai-compliance#RiskCategory"/>
         <rdfs:range rdf:resource="http://example.org/ai-compliance#Obligation"/>
-        <rdfs:comment>Określa obowiązki prawne wymagane dla danej kategorii ryzyka.</rdfs:comment>
+        <rdfs:label xml:lang="pl">wymaga obowiązku</rdfs:label>
+        <rdfs:comment xml:lang="pl">Obowiązki prawne wymagane dla danej kategorii ryzyka.</rdfs:comment>
     </owl:ObjectProperty>
 
-    <owl:ObjectProperty rdf:about="http://example.org/ai-compliance#usesData">
-        <rdfs:domain rdf:resource="http://example.org/ai-compliance#AISystem"/>
-        <rdfs:range rdf:resource="http://example.org/ai-compliance#DataType"/>
-        <rdfs:comment>Wskazuje rodzaj danych przetwarzanych przez system AI.</rdfs:comment>
+    <owl:ObjectProperty rdf:about="http://example.org/ai-compliance#triggersObligation">
+        <rdfs:range rdf:resource="http://example.org/ai-compliance#Obligation"/>
+        <rdfs:label xml:lang="pl">uruchamia obowiązek</rdfs:label>
+        <rdfs:comment xml:lang="pl">Obowiązek uruchamiany przez kategorię danych lub obszar zastosowania (np. RODO).</rdfs:comment>
     </owl:ObjectProperty>
 
-    <!-- CLASSES -->
-    <owl:Class rdf:about="http://example.org/ai-compliance#AISystem">
-        <rdfs:comment>System sztucznej inteligencji podlegający ocenie zgodności.</rdfs:comment>
-    </owl:Class>
+    <owl:ObjectProperty rdf:about="http://example.org/ai-compliance#appliesToRole">
+        <rdfs:domain rdf:resource="http://example.org/ai-compliance#Obligation"/>
+        <rdfs:range rdf:resource="http://example.org/ai-compliance#Role"/>
+        <rdfs:label xml:lang="pl">dotyczy roli</rdfs:label>
+        <rdfs:comment xml:lang="pl">Rola, której dotyczy obowiązek. Brak wartości oznacza wszystkie role.</rdfs:comment>
+    </owl:ObjectProperty>
 
-    <owl:Class rdf:about="http://example.org/ai-compliance#DataType">
-        <rdfs:comment>Kategoria danych przetwarzanych przez model AI (np. osobowe, biometryczne).</rdfs:comment>
-    </owl:Class>
+    <owl:ObjectProperty rdf:about="http://example.org/ai-compliance#definedIn">
+        <rdfs:domain rdf:resource="http://example.org/ai-compliance#Obligation"/>
+        <rdfs:range rdf:resource="http://example.org/ai-compliance#LegalProvision"/>
+        <rdfs:label xml:lang="pl">określony w</rdfs:label>
+        <rdfs:comment xml:lang="pl">Przepis, z którego wynika obowiązek.</rdfs:comment>
+    </owl:ObjectProperty>
 
-    <owl:Class rdf:about="http://example.org/ai-compliance#Obligation">
-        <rdfs:comment>Wymóg prawny lub organizacyjny wynikający z AI Act lub RODO.</rdfs:comment>
-    </owl:Class>
+    <owl:ObjectProperty rdf:about="http://example.org/ai-compliance#partOf">
+        <rdfs:domain rdf:resource="http://example.org/ai-compliance#LegalProvision"/>
+        <rdfs:range rdf:resource="http://example.org/ai-compliance#Regulation"/>
+        <rdfs:label xml:lang="pl">część aktu</rdfs:label>
+        <rdfs:comment xml:lang="pl">Akt prawny, do którego należy przepis.</rdfs:comment>
+    </owl:ObjectProperty>
 
-    <owl:Class rdf:about="http://example.org/ai-compliance#RiskCategory">
-        <rdfs:comment>Klasyfikacja poziomu ryzyka systemu AI zgodnie z rozporządzeniem AI Act.</rdfs:comment>
-    </owl:Class>
+    <!-- DATATYPE PROPERTIES -->
 
-    <owl:Class rdf:about="http://example.org/ai-compliance#UnacceptableRisk">
-        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#RiskCategory"/>
-        <rdfs:comment>Praktyki zakazane w UE (np. social scoring).</rdfs:comment>
-    </owl:Class>
+    <owl:DatatypeProperty rdf:about="http://example.org/ai-compliance#riskLevel">
+        <rdfs:domain rdf:resource="http://example.org/ai-compliance#RiskCategory"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label xml:lang="pl">poziom ryzyka</rdfs:label>
+        <rdfs:comment xml:lang="pl">Liczbowy poziom ryzyka (1 minimalne, 4 niedopuszczalne). Wyższy poziom wygrywa przy klasyfikacji.</rdfs:comment>
+    </owl:DatatypeProperty>
 
-    <owl:Class rdf:about="http://example.org/ai-compliance#HighRisk">
-        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#RiskCategory"/>
-        <rdfs:comment>Systemy wysokiego ryzyka wymienione w Załączniku III AI Act (np. HR, medycyna, biometria).</rdfs:comment>
-    </owl:Class>
+    <owl:AnnotationProperty rdf:about="http://example.org/ai-compliance#appliesFrom">
+        <rdfs:label xml:lang="pl">stosuje się od</rdfs:label>
+        <rdfs:comment xml:lang="pl">Data (xsd:date), od której stosuje się obowiązki lub reżim prawny. Adnotacja, bo HermiT nie obsługuje xsd:date.</rdfs:comment>
+    </owl:AnnotationProperty>
 
-    <owl:Class rdf:about="http://example.org/ai-compliance#LimitedRisk">
-        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#RiskCategory"/>
-        <rdfs:comment>Systemy wymagające szczególnej przejrzystości (np. chatboty, deepfake).</rdfs:comment>
-    </owl:Class>
+    <!-- INDIVIDUALS: REGULATIONS AND PROVISIONS -->
 
-    <owl:Class rdf:about="http://example.org/ai-compliance#MinimalRisk">
-        <rdfs:subClassOf rdf:resource="http://example.org/ai-compliance#RiskCategory"/>
-        <rdfs:comment>Systemy o minimalnym ryzyku bez dodatkowych obowiązków w AI Act.</rdfs:comment>
-    </owl:Class>
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Regulation"/>
+        <rdfs:label xml:lang="pl">Rozporządzenie (UE) 2024/1689 (AI Act)</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#GDPR">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Regulation"/>
+        <rdfs:label xml:lang="pl">Rozporządzenie (UE) 2016/679 (RODO)</rdfs:label>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_Art5">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 5</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_Art6">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 6</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_Art9">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 9</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_Art10">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 10</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_Art11">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 11</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_Art12">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 12</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_Art13">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 13</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_Art14">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 14</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_Art15">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 15</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_Art17">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 17</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_Art26">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 26</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_Art27">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 27</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_Art43">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 43</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_Art49">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 49</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_Art50">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 50</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_Art72">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 72</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_Art95">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 95</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_AnnexI">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AnnexPoint"/>
+        <rdfs:label xml:lang="pl">AI Act, Załącznik I</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_AnnexIII_pt1">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AnnexPoint"/>
+        <rdfs:label xml:lang="pl">AI Act, Załącznik III pkt 1</rdfs:label>
+        <rdfs:comment xml:lang="pl">Biometria</rdfs:comment>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_AnnexIII_pt2">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AnnexPoint"/>
+        <rdfs:label xml:lang="pl">AI Act, Załącznik III pkt 2</rdfs:label>
+        <rdfs:comment xml:lang="pl">Infrastruktura krytyczna</rdfs:comment>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_AnnexIII_pt3">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AnnexPoint"/>
+        <rdfs:label xml:lang="pl">AI Act, Załącznik III pkt 3</rdfs:label>
+        <rdfs:comment xml:lang="pl">Edukacja i szkolenia zawodowe</rdfs:comment>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_AnnexIII_pt4">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AnnexPoint"/>
+        <rdfs:label xml:lang="pl">AI Act, Załącznik III pkt 4</rdfs:label>
+        <rdfs:comment xml:lang="pl">Zatrudnienie, zarządzanie pracownikami i dostęp do samozatrudnienia</rdfs:comment>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_AnnexIII_pt5">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AnnexPoint"/>
+        <rdfs:label xml:lang="pl">AI Act, Załącznik III pkt 5</rdfs:label>
+        <rdfs:comment xml:lang="pl">Dostęp do podstawowych usług prywatnych i publicznych oraz świadczeń</rdfs:comment>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_AnnexIII_pt6">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AnnexPoint"/>
+        <rdfs:label xml:lang="pl">AI Act, Załącznik III pkt 6</rdfs:label>
+        <rdfs:comment xml:lang="pl">Ściganie przestępstw</rdfs:comment>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_AnnexIII_pt7">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AnnexPoint"/>
+        <rdfs:label xml:lang="pl">AI Act, Załącznik III pkt 7</rdfs:label>
+        <rdfs:comment xml:lang="pl">Migracja, azyl i zarządzanie granicami</rdfs:comment>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#AIAct_AnnexIII_pt8">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AnnexPoint"/>
+        <rdfs:label xml:lang="pl">AI Act, Załącznik III pkt 8</rdfs:label>
+        <rdfs:comment xml:lang="pl">Sprawowanie wymiaru sprawiedliwości i procesy demokratyczne</rdfs:comment>
+        <partOf rdf:resource="http://example.org/ai-compliance#AIAct"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#GDPR_Art6">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">RODO, art. 6</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#GDPR"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#GDPR_Art9">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">RODO, art. 9</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#GDPR"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#GDPR_Art13_14">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">RODO, art. 13 i 14</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#GDPR"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#GDPR_Art22">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">RODO, art. 22</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#GDPR"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#GDPR_Art25">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">RODO, art. 25</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#GDPR"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#GDPR_Art35">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Article"/>
+        <rdfs:label xml:lang="pl">RODO, art. 35</rdfs:label>
+        <partOf rdf:resource="http://example.org/ai-compliance#GDPR"/>
+    </owl:NamedIndividual>
+
+    <!-- INDIVIDUALS: ROLES -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Role_Provider">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Role"/>
+        <rdfs:label xml:lang="pl">Dostawca (Provider)</rdfs:label>
+        <rdfs:comment xml:lang="pl">Podmiot opracowujący system AI lub zlecający jego opracowanie i wprowadzający go do obrotu.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Role_Deployer">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#Role"/>
+        <rdfs:label xml:lang="pl">Podmiot stosujący (Deployer)</rdfs:label>
+        <rdfs:comment xml:lang="pl">Podmiot używający systemu AI we własnej działalności.</rdfs:comment>
+    </owl:NamedIndividual>
 
     <!-- INDIVIDUALS: OBLIGATIONS -->
-    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Art5_Ban">
-        <rdf:type rdf:resource="http://example.org/ai-compliance#Obligation"/>
-        <rdfs:label>AI Act Art. 5: Zakaz stosowania systemu</rdfs:label>
-        <rdfs:comment>System należy do praktyk zakazanych i nie może być wdrożony w UE.</rdfs:comment>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_AIAct_Art5">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AIActObligation"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 5: Zakaz praktyk niedopuszczalnych</rdfs:label>
+        <rdfs:comment xml:lang="pl">Praktyka zakazana w UE. System nie może być wprowadzony do obrotu ani używany.</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#AIAct_Art5"/>
+        <appliesToRole rdf:resource="http://example.org/ai-compliance#Role_Provider"/>
+        <appliesToRole rdf:resource="http://example.org/ai-compliance#Role_Deployer"/>
     </owl:NamedIndividual>
 
-    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Art9_RiskManagement">
-        <rdf:type rdf:resource="http://example.org/ai-compliance#Obligation"/>
-        <rdfs:label>AI Act Art. 9: System zarządzania ryzykiem</rdfs:label>
-        <rdfs:comment>Wymagane ciągłe identyfikowanie, analiza i mitygacja ryzyk w całym cyklu życia systemu.</rdfs:comment>
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_AIAct_Art9">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AIActObligation"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 9: System zarządzania ryzykiem</rdfs:label>
+        <rdfs:comment xml:lang="pl">Ciągłe identyfikowanie, analiza i ograniczanie ryzyk w całym cyklu życia systemu.</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#AIAct_Art9"/>
+        <appliesToRole rdf:resource="http://example.org/ai-compliance#Role_Provider"/>
     </owl:NamedIndividual>
 
-    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Art14_HumanOversight">
-        <rdf:type rdf:resource="http://example.org/ai-compliance#Obligation"/>
-        <rdfs:label>AI Act Art. 14: Nadzór człowieka (Human Oversight)</rdfs:label>
-        <rdfs:comment>System musi umożliwiać skuteczną kontrolę i interwencję człowieka podczas działania.</rdfs:comment>
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_AIAct_Art10">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AIActObligation"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 10: Dane i zarządzanie danymi</rdfs:label>
+        <rdfs:comment xml:lang="pl">Zbiory treningowe, walidacyjne i testowe muszą spełniać kryteria jakości i reprezentatywności.</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#AIAct_Art10"/>
+        <appliesToRole rdf:resource="http://example.org/ai-compliance#Role_Provider"/>
     </owl:NamedIndividual>
 
-    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Art50_Transparency">
-        <rdf:type rdf:resource="http://example.org/ai-compliance#Obligation"/>
-        <rdfs:label>AI Act Art. 50: Obowiązek przejrzystości</rdfs:label>
-        <rdfs:comment>Użytkownik musi zostać wyraźnie poinformowany, że wchodzi w interakcję ze sztuczną inteligencją.</rdfs:comment>
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_AIAct_Art11">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AIActObligation"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 11: Dokumentacja techniczna</rdfs:label>
+        <rdfs:comment xml:lang="pl">Sporządzenie i aktualizacja dokumentacji technicznej przed wprowadzeniem do obrotu.</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#AIAct_Art11"/>
+        <appliesToRole rdf:resource="http://example.org/ai-compliance#Role_Provider"/>
     </owl:NamedIndividual>
 
-    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Art95_VoluntaryCodes">
-        <rdf:type rdf:resource="http://example.org/ai-compliance#Obligation"/>
-        <rdfs:label>AI Act Art. 95: Dobrowolne kodeksy postępowania</rdfs:label>
-        <rdfs:comment>Brak obowiązkowych wymogów prawnych w ramach AI Act; zalecane dobre praktyki.</rdfs:comment>
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_AIAct_Art12">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AIActObligation"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 12: Rejestrowanie zdarzeń (logi)</rdfs:label>
+        <rdfs:comment xml:lang="pl">Automatyczne rejestrowanie zdarzeń w czasie działania systemu.</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#AIAct_Art12"/>
+        <appliesToRole rdf:resource="http://example.org/ai-compliance#Role_Provider"/>
     </owl:NamedIndividual>
 
-    <!-- INDIVIDUALS: RISK CATEGORIES & MAPPINGS -->
-    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#UnacceptableRisk">
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_AIAct_Art13">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AIActObligation"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 13: Przejrzystość i informacje dla podmiotów stosujących</rdfs:label>
+        <rdfs:comment xml:lang="pl">Instrukcja obsługi i informacje umożliwiające właściwe stosowanie systemu.</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#AIAct_Art13"/>
+        <appliesToRole rdf:resource="http://example.org/ai-compliance#Role_Provider"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_AIAct_Art14">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AIActObligation"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 14: Nadzór człowieka (Human Oversight)</rdfs:label>
+        <rdfs:comment xml:lang="pl">System musi umożliwiać skuteczną kontrolę i interwencję człowieka podczas działania.</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#AIAct_Art14"/>
+        <appliesToRole rdf:resource="http://example.org/ai-compliance#Role_Provider"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_AIAct_Art15">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AIActObligation"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 15: Dokładność, solidność i cyberbezpieczeństwo</rdfs:label>
+        <rdfs:comment xml:lang="pl">Odpowiedni poziom dokładności, odporności i cyberbezpieczeństwa w całym cyklu życia.</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#AIAct_Art15"/>
+        <appliesToRole rdf:resource="http://example.org/ai-compliance#Role_Provider"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_AIAct_Art17">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AIActObligation"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 17: System zarządzania jakością</rdfs:label>
+        <rdfs:comment xml:lang="pl">Udokumentowany system zarządzania jakością po stronie dostawcy.</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#AIAct_Art17"/>
+        <appliesToRole rdf:resource="http://example.org/ai-compliance#Role_Provider"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_AIAct_Art43">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AIActObligation"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 43: Ocena zgodności</rdfs:label>
+        <rdfs:comment xml:lang="pl">Przeprowadzenie oceny zgodności przed wprowadzeniem do obrotu (oznakowanie CE wynika z art. 48).</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#AIAct_Art43"/>
+        <appliesToRole rdf:resource="http://example.org/ai-compliance#Role_Provider"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_AIAct_Art49">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AIActObligation"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 49: Rejestracja w bazie UE</rdfs:label>
+        <rdfs:comment xml:lang="pl">Rejestracja systemu w unijnej bazie danych systemów wysokiego ryzyka.</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#AIAct_Art49"/>
+        <appliesToRole rdf:resource="http://example.org/ai-compliance#Role_Provider"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_AIAct_Art72">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AIActObligation"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 72: Monitorowanie po wprowadzeniu do obrotu</rdfs:label>
+        <rdfs:comment xml:lang="pl">System monitorowania działania systemu po wprowadzeniu do obrotu.</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#AIAct_Art72"/>
+        <appliesToRole rdf:resource="http://example.org/ai-compliance#Role_Provider"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_AIAct_Art26">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AIActObligation"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 26: Obowiązki podmiotu stosującego</rdfs:label>
+        <rdfs:comment xml:lang="pl">Stosowanie zgodnie z instrukcją, nadzór ludzki przez wyznaczone osoby, monitorowanie, przechowywanie logów, informowanie pracowników.</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#AIAct_Art26"/>
+        <appliesToRole rdf:resource="http://example.org/ai-compliance#Role_Deployer"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_AIAct_Art27">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AIActObligation"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 27: Ocena skutków dla praw podstawowych (FRIA)</rdfs:label>
+        <rdfs:comment xml:lang="pl">Dotyczy m.in. podmiotów publicznych oraz wdrażających systemy scoringu kredytowego i oceny ryzyka w ubezpieczeniach. Sprawdź, czy organizacja podlega temu obowiązkowi.</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#AIAct_Art27"/>
+        <appliesToRole rdf:resource="http://example.org/ai-compliance#Role_Deployer"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_AIAct_Art50">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AIActObligation"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 50: Obowiązki w zakresie przejrzystości</rdfs:label>
+        <rdfs:comment xml:lang="pl">Informowanie osób o interakcji z AI, oznaczanie treści syntetycznych i deepfake. Dla art. 50 ust. 2 Omnibus przewiduje okres przejściowy do 2 grudnia 2026 (zweryfikuj w tekście aktu).</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#AIAct_Art50"/>
+        <appliesToRole rdf:resource="http://example.org/ai-compliance#Role_Provider"/>
+        <appliesToRole rdf:resource="http://example.org/ai-compliance#Role_Deployer"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_AIAct_Art95">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AIActObligation"/>
+        <rdfs:label xml:lang="pl">AI Act, art. 95: Dobrowolne kodeksy postępowania</rdfs:label>
+        <rdfs:comment xml:lang="pl">Brak obowiązków wiążących. Zalecane dobre praktyki.</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#AIAct_Art95"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_GDPR_Art6">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#GDPRObligation"/>
+        <rdfs:label xml:lang="pl">RODO, art. 6: Podstawa prawna przetwarzania</rdfs:label>
+        <rdfs:comment xml:lang="pl">Przetwarzanie danych osobowych wymaga jednej z podstaw z art. 6 ust. 1 RODO.</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#GDPR_Art6"/>
+        <appliesFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-05-25</appliesFrom>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_GDPR_Art9">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#GDPRObligation"/>
+        <rdfs:label xml:lang="pl">RODO, art. 9: Dane szczególnych kategorii</rdfs:label>
+        <rdfs:comment xml:lang="pl">Przetwarzanie wymaga wyjątku z art. 9 ust. 2 (np. wyraźna zgoda). Dotyczy m.in. danych biometrycznych i zdrowotnych.</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#GDPR_Art9"/>
+        <appliesFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-05-25</appliesFrom>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_GDPR_Art13_14">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#GDPRObligation"/>
+        <rdfs:label xml:lang="pl">RODO, art. 13 i 14: Obowiązek informacyjny</rdfs:label>
+        <rdfs:comment xml:lang="pl">Poinformowanie osób, których dane dotyczą, o celach, podstawach i okresie przetwarzania.</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#GDPR_Art13_14"/>
+        <appliesFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-05-25</appliesFrom>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_GDPR_Art22">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#GDPRObligation"/>
+        <rdfs:label xml:lang="pl">RODO, art. 22: Zautomatyzowane podejmowanie decyzji</rdfs:label>
+        <rdfs:comment xml:lang="pl">Osoba ma prawo nie podlegać decyzji opartej wyłącznie na zautomatyzowanym przetwarzaniu, jeśli wywołuje skutki prawne. Zapewnij ludzką interwencję.</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#GDPR_Art22"/>
+        <appliesFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-05-25</appliesFrom>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_GDPR_Art25">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#GDPRObligation"/>
+        <rdfs:label xml:lang="pl">RODO, art. 25: Uwzględnianie ochrony danych w fazie projektowania</rdfs:label>
+        <rdfs:comment xml:lang="pl">Privacy by design i by default: minimalizacja danych i domyślnie najwyższy poziom prywatności.</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#GDPR_Art25"/>
+        <appliesFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-05-25</appliesFrom>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Obl_GDPR_Art35">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#GDPRObligation"/>
+        <rdfs:label xml:lang="pl">RODO, art. 35: Ocena skutków dla ochrony danych (DPIA)</rdfs:label>
+        <rdfs:comment xml:lang="pl">Wymagana, gdy przetwarzanie może powodować wysokie ryzyko, w szczególności przy danych szczególnych kategorii lub systematycznej ocenie osób.</rdfs:comment>
+        <definedIn rdf:resource="http://example.org/ai-compliance#GDPR_Art35"/>
+        <appliesFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-05-25</appliesFrom>
+    </owl:NamedIndividual>
+
+    <!-- INDIVIDUALS: RISK CATEGORIES -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Risk_Unacceptable">
         <rdf:type rdf:resource="http://example.org/ai-compliance#UnacceptableRisk"/>
-        <requiresObligation rdf:resource="http://example.org/ai-compliance#Art5_Ban"/>
+        <rdfs:label xml:lang="pl">Ryzyko niedopuszczalne</rdfs:label>
+        <rdfs:comment xml:lang="pl">Praktyki zakazane.</rdfs:comment>
+        <requiresObligation rdf:resource="http://example.org/ai-compliance#Obl_AIAct_Art5"/>
+        <riskLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</riskLevel>
     </owl:NamedIndividual>
 
-    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#HighRisk">
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Risk_High">
         <rdf:type rdf:resource="http://example.org/ai-compliance#HighRisk"/>
-        <requiresObligation rdf:resource="http://example.org/ai-compliance#Art9_RiskManagement"/>
-        <requiresObligation rdf:resource="http://example.org/ai-compliance#Art14_HumanOversight"/>
+        <rdfs:label xml:lang="pl">Wysokie ryzyko</rdfs:label>
+        <rdfs:comment xml:lang="pl">Systemy wysokiego ryzyka.</rdfs:comment>
+        <requiresObligation rdf:resource="http://example.org/ai-compliance#Obl_AIAct_Art9"/>
+        <requiresObligation rdf:resource="http://example.org/ai-compliance#Obl_AIAct_Art10"/>
+        <requiresObligation rdf:resource="http://example.org/ai-compliance#Obl_AIAct_Art11"/>
+        <requiresObligation rdf:resource="http://example.org/ai-compliance#Obl_AIAct_Art12"/>
+        <requiresObligation rdf:resource="http://example.org/ai-compliance#Obl_AIAct_Art13"/>
+        <requiresObligation rdf:resource="http://example.org/ai-compliance#Obl_AIAct_Art14"/>
+        <requiresObligation rdf:resource="http://example.org/ai-compliance#Obl_AIAct_Art15"/>
+        <requiresObligation rdf:resource="http://example.org/ai-compliance#Obl_AIAct_Art17"/>
+        <requiresObligation rdf:resource="http://example.org/ai-compliance#Obl_AIAct_Art26"/>
+        <requiresObligation rdf:resource="http://example.org/ai-compliance#Obl_AIAct_Art27"/>
+        <requiresObligation rdf:resource="http://example.org/ai-compliance#Obl_AIAct_Art43"/>
+        <requiresObligation rdf:resource="http://example.org/ai-compliance#Obl_AIAct_Art49"/>
+        <requiresObligation rdf:resource="http://example.org/ai-compliance#Obl_AIAct_Art72"/>
+        <riskLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</riskLevel>
     </owl:NamedIndividual>
 
-    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#LimitedRisk">
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Risk_Limited">
         <rdf:type rdf:resource="http://example.org/ai-compliance#LimitedRisk"/>
-        <requiresObligation rdf:resource="http://example.org/ai-compliance#Art50_Transparency"/>
+        <rdfs:label xml:lang="pl">Ograniczone ryzyko</rdfs:label>
+        <rdfs:comment xml:lang="pl">Systemy z obowiązkami przejrzystości.</rdfs:comment>
+        <requiresObligation rdf:resource="http://example.org/ai-compliance#Obl_AIAct_Art50"/>
+        <riskLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</riskLevel>
     </owl:NamedIndividual>
 
-    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#MinimalRisk">
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Risk_Minimal">
         <rdf:type rdf:resource="http://example.org/ai-compliance#MinimalRisk"/>
-        <requiresObligation rdf:resource="http://example.org/ai-compliance#Art95_VoluntaryCodes"/>
+        <rdfs:label xml:lang="pl">Minimalne ryzyko</rdfs:label>
+        <rdfs:comment xml:lang="pl">Brak obowiązków wiążących w AI Act.</rdfs:comment>
+        <requiresObligation rdf:resource="http://example.org/ai-compliance#Obl_AIAct_Art95"/>
+        <riskLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</riskLevel>
     </owl:NamedIndividual>
+
+    <!-- INDIVIDUALS: DOMAINS -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Domain_SocialScoring">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#ProhibitedPractice"/>
+        <rdfs:label xml:lang="pl">Scoring społeczny (social scoring)</rdfs:label>
+        <rdfs:comment xml:lang="pl">Ocena lub klasyfikacja osób na podstawie zachowania lub cech osobistych prowadząca do niekorzystnego traktowania (art. 5 ust. 1 lit. c).</rdfs:comment>
+        <impliesRisk rdf:resource="http://example.org/ai-compliance#Risk_Unacceptable"/>
+        <legalBasis rdf:resource="http://example.org/ai-compliance#AIAct_Art5"/>
+        <appliesFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-02-02</appliesFrom>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Domain_Manipulation">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#ProhibitedPractice"/>
+        <rdfs:label xml:lang="pl">Manipulacja podprogowa lub wykorzystywanie słabości</rdfs:label>
+        <rdfs:comment xml:lang="pl">Techniki podprogowe, manipulacyjne lub wykorzystujące słabości osób (art. 5 ust. 1 lit. a i b).</rdfs:comment>
+        <impliesRisk rdf:resource="http://example.org/ai-compliance#Risk_Unacceptable"/>
+        <legalBasis rdf:resource="http://example.org/ai-compliance#AIAct_Art5"/>
+        <appliesFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-02-02</appliesFrom>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Domain_EmotionRecognitionWorkEdu">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#ProhibitedPractice"/>
+        <rdfs:label xml:lang="pl">Rozpoznawanie emocji w pracy i edukacji</rdfs:label>
+        <rdfs:comment xml:lang="pl">Wnioskowanie o emocjach w miejscu pracy i instytucjach edukacyjnych (art. 5 ust. 1 lit. f), z wyjątkami medycznymi i bezpieczeństwa.</rdfs:comment>
+        <impliesRisk rdf:resource="http://example.org/ai-compliance#Risk_Unacceptable"/>
+        <legalBasis rdf:resource="http://example.org/ai-compliance#AIAct_Art5"/>
+        <appliesFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-02-02</appliesFrom>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Domain_FacialScraping">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#ProhibitedPractice"/>
+        <rdfs:label xml:lang="pl">Nieukierunkowane pozyskiwanie wizerunków twarzy</rdfs:label>
+        <rdfs:comment xml:lang="pl">Tworzenie baz rozpoznawania twarzy przez masowe pozyskiwanie wizerunków z internetu lub monitoringu (art. 5 ust. 1 lit. e).</rdfs:comment>
+        <impliesRisk rdf:resource="http://example.org/ai-compliance#Risk_Unacceptable"/>
+        <legalBasis rdf:resource="http://example.org/ai-compliance#AIAct_Art5"/>
+        <appliesFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2025-02-02</appliesFrom>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Domain_Biometrics">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AnnexIIIDomain"/>
+        <rdfs:label xml:lang="pl">Biometria (identyfikacja i kategoryzacja biometryczna)</rdfs:label>
+        <rdfs:comment xml:lang="pl">Biometria</rdfs:comment>
+        <impliesRisk rdf:resource="http://example.org/ai-compliance#Risk_High"/>
+        <legalBasis rdf:resource="http://example.org/ai-compliance#AIAct_AnnexIII_pt1"/>
+        <appliesFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2027-12-02</appliesFrom>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Domain_CriticalInfrastructure">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AnnexIIIDomain"/>
+        <rdfs:label xml:lang="pl">Infrastruktura krytyczna</rdfs:label>
+        <rdfs:comment xml:lang="pl">Infrastruktura krytyczna</rdfs:comment>
+        <impliesRisk rdf:resource="http://example.org/ai-compliance#Risk_High"/>
+        <legalBasis rdf:resource="http://example.org/ai-compliance#AIAct_AnnexIII_pt2"/>
+        <appliesFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2027-12-02</appliesFrom>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Domain_Education">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AnnexIIIDomain"/>
+        <rdfs:label xml:lang="pl">Edukacja i szkolenia zawodowe</rdfs:label>
+        <rdfs:comment xml:lang="pl">Edukacja i szkolenia zawodowe</rdfs:comment>
+        <impliesRisk rdf:resource="http://example.org/ai-compliance#Risk_High"/>
+        <legalBasis rdf:resource="http://example.org/ai-compliance#AIAct_AnnexIII_pt3"/>
+        <appliesFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2027-12-02</appliesFrom>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Domain_Employment">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AnnexIIIDomain"/>
+        <rdfs:label xml:lang="pl">HR / Rekrutacja i zarządzanie pracownikami</rdfs:label>
+        <rdfs:comment xml:lang="pl">Zatrudnienie, zarządzanie pracownikami i dostęp do samozatrudnienia</rdfs:comment>
+        <impliesRisk rdf:resource="http://example.org/ai-compliance#Risk_High"/>
+        <legalBasis rdf:resource="http://example.org/ai-compliance#AIAct_AnnexIII_pt4"/>
+        <triggersObligation rdf:resource="http://example.org/ai-compliance#Obl_GDPR_Art22"/>
+        <appliesFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2027-12-02</appliesFrom>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Domain_EssentialServices">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AnnexIIIDomain"/>
+        <rdfs:label xml:lang="pl">Usługi podstawowe: finanse, scoring kredytowy, ubezpieczenia, świadczenia</rdfs:label>
+        <rdfs:comment xml:lang="pl">Dostęp do podstawowych usług prywatnych i publicznych oraz świadczeń</rdfs:comment>
+        <impliesRisk rdf:resource="http://example.org/ai-compliance#Risk_High"/>
+        <legalBasis rdf:resource="http://example.org/ai-compliance#AIAct_AnnexIII_pt5"/>
+        <triggersObligation rdf:resource="http://example.org/ai-compliance#Obl_GDPR_Art22"/>
+        <appliesFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2027-12-02</appliesFrom>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Domain_LawEnforcement">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AnnexIIIDomain"/>
+        <rdfs:label xml:lang="pl">Ściganie przestępstw</rdfs:label>
+        <rdfs:comment xml:lang="pl">Ściganie przestępstw</rdfs:comment>
+        <impliesRisk rdf:resource="http://example.org/ai-compliance#Risk_High"/>
+        <legalBasis rdf:resource="http://example.org/ai-compliance#AIAct_AnnexIII_pt6"/>
+        <appliesFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2027-12-02</appliesFrom>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Domain_Migration">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AnnexIIIDomain"/>
+        <rdfs:label xml:lang="pl">Migracja, azyl i kontrola granic</rdfs:label>
+        <rdfs:comment xml:lang="pl">Migracja, azyl i zarządzanie granicami</rdfs:comment>
+        <impliesRisk rdf:resource="http://example.org/ai-compliance#Risk_High"/>
+        <legalBasis rdf:resource="http://example.org/ai-compliance#AIAct_AnnexIII_pt7"/>
+        <appliesFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2027-12-02</appliesFrom>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Domain_Justice">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AnnexIIIDomain"/>
+        <rdfs:label xml:lang="pl">Wymiar sprawiedliwości i procesy demokratyczne</rdfs:label>
+        <rdfs:comment xml:lang="pl">Sprawowanie wymiaru sprawiedliwości i procesy demokratyczne</rdfs:comment>
+        <impliesRisk rdf:resource="http://example.org/ai-compliance#Risk_High"/>
+        <legalBasis rdf:resource="http://example.org/ai-compliance#AIAct_AnnexIII_pt8"/>
+        <appliesFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2027-12-02</appliesFrom>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Domain_MedicalDevice">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#AnnexIDomain"/>
+        <rdfs:label xml:lang="pl">Medycyna / wyrób medyczny</rdfs:label>
+        <rdfs:comment xml:lang="pl">Komponent bezpieczeństwa produktu objętego prawodawstwem sektorowym z Załącznika I (art. 6 ust. 1), np. wyroby medyczne.</rdfs:comment>
+        <impliesRisk rdf:resource="http://example.org/ai-compliance#Risk_High"/>
+        <legalBasis rdf:resource="http://example.org/ai-compliance#AIAct_AnnexI"/>
+        <appliesFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2028-08-02</appliesFrom>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Domain_Chatbot">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#TransparencyDomain"/>
+        <rdfs:label xml:lang="pl">Chatbot / asystent konwersacyjny</rdfs:label>
+        <rdfs:comment xml:lang="pl">System wchodzący w bezpośrednią interakcję z osobami.</rdfs:comment>
+        <impliesRisk rdf:resource="http://example.org/ai-compliance#Risk_Limited"/>
+        <legalBasis rdf:resource="http://example.org/ai-compliance#AIAct_Art50"/>
+        <appliesFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-08-02</appliesFrom>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Domain_GenerativeContent">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#TransparencyDomain"/>
+        <rdfs:label xml:lang="pl">Generowanie treści (tekst, obraz, deepfake)</rdfs:label>
+        <rdfs:comment xml:lang="pl">System generujący lub modyfikujący treści syntetyczne.</rdfs:comment>
+        <impliesRisk rdf:resource="http://example.org/ai-compliance#Risk_Limited"/>
+        <legalBasis rdf:resource="http://example.org/ai-compliance#AIAct_Art50"/>
+        <appliesFrom rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-08-02</appliesFrom>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Domain_General">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#GeneralDomain"/>
+        <rdfs:label xml:lang="pl">Inne zastosowania ogólne</rdfs:label>
+        <rdfs:comment xml:lang="pl">Zastosowania niewymienione w AI Act (np. filtr spamu, rekomendacje bez wpływu na prawa osób).</rdfs:comment>
+        <impliesRisk rdf:resource="http://example.org/ai-compliance#Risk_Minimal"/>
+    </owl:NamedIndividual>
+
+    <!-- INDIVIDUALS: DATA CATEGORIES -->
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Data_NonPersonal">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#NonPersonalData"/>
+        <rdfs:label xml:lang="pl">Dane nieosobowe / zanonimizowane</rdfs:label>
+        <rdfs:comment xml:lang="pl">RODO nie ma zastosowania do danych skutecznie zanonimizowanych.</rdfs:comment>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Data_Personal">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#PersonalData"/>
+        <rdfs:label xml:lang="pl">Dane osobowe (zwykłe)</rdfs:label>
+        <rdfs:comment xml:lang="pl">Np. imię, nazwisko, adres e-mail, historia zawodowa.</rdfs:comment>
+        <triggersObligation rdf:resource="http://example.org/ai-compliance#Obl_GDPR_Art6"/>
+        <triggersObligation rdf:resource="http://example.org/ai-compliance#Obl_GDPR_Art13_14"/>
+        <triggersObligation rdf:resource="http://example.org/ai-compliance#Obl_GDPR_Art25"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Data_Biometric">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#BiometricData"/>
+        <rdfs:label xml:lang="pl">Dane biometryczne</rdfs:label>
+        <rdfs:comment xml:lang="pl">Np. wizerunek twarzy, odcisk palca, głos do identyfikacji.</rdfs:comment>
+        <triggersObligation rdf:resource="http://example.org/ai-compliance#Obl_GDPR_Art6"/>
+        <triggersObligation rdf:resource="http://example.org/ai-compliance#Obl_GDPR_Art9"/>
+        <triggersObligation rdf:resource="http://example.org/ai-compliance#Obl_GDPR_Art13_14"/>
+        <triggersObligation rdf:resource="http://example.org/ai-compliance#Obl_GDPR_Art25"/>
+        <triggersObligation rdf:resource="http://example.org/ai-compliance#Obl_GDPR_Art35"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="http://example.org/ai-compliance#Data_Health">
+        <rdf:type rdf:resource="http://example.org/ai-compliance#HealthData"/>
+        <rdfs:label xml:lang="pl">Dane dotyczące zdrowia</rdfs:label>
+        <rdfs:comment xml:lang="pl">Np. dokumentacja medyczna, wyniki badań.</rdfs:comment>
+        <triggersObligation rdf:resource="http://example.org/ai-compliance#Obl_GDPR_Art6"/>
+        <triggersObligation rdf:resource="http://example.org/ai-compliance#Obl_GDPR_Art9"/>
+        <triggersObligation rdf:resource="http://example.org/ai-compliance#Obl_GDPR_Art13_14"/>
+        <triggersObligation rdf:resource="http://example.org/ai-compliance#Obl_GDPR_Art25"/>
+        <triggersObligation rdf:resource="http://example.org/ai-compliance#Obl_GDPR_Art35"/>
+    </owl:NamedIndividual>
+
 </rdf:RDF>

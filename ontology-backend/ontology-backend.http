@@ -1,6 +1,16 @@
-@ontology_backend_HostAddress = http://localhost:5092
+@host = http://localhost:5092
 
-GET {{ontology_backend_HostAddress}}/weatherforecast/
-Accept: application/json
-
+GET {{host}}/api/ontology/options
 ###
+POST {{host}}/api/aisystems
+Content-Type: application/json
+
+{
+  "name": "Chatbot rekrutacyjny",
+  "description": "Wstępna selekcja CV",
+  "domainUri": "http://example.org/ai-compliance#Domain_Employment",
+  "dataTypeUris": ["http://example.org/ai-compliance#Data_Personal"],
+  "roleUri": "http://example.org/ai-compliance#Role_Deployer"
+}
+###
+POST {{host}}/api/aisystems/1/analyze

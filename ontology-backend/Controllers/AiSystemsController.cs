@@ -14,9 +14,10 @@ public class AiSystemsController : ControllerBase {
 		_complianceService = complianceService;
 	}
 
+	// GET api/aisystems?organizationId=1  (parametr opcjonalny)
 	[HttpGet]
-	public async Task<ActionResult<IEnumerable<AiSystem>>> GetAll() {
-		var systems = await _complianceService.GetAllSystemsAsync();
+	public async Task<ActionResult<IEnumerable<AiSystem>>> GetAll([FromQuery] int? organizationId) {
+		var systems = await _complianceService.GetAllSystemsAsync(organizationId);
 		return Ok(systems);
 	}
 
@@ -31,8 +32,25 @@ public class AiSystemsController : ControllerBase {
 
 	[HttpPost]
 	public async Task<ActionResult<AiSystem>> Create([FromBody] CreateAiSystemDto dto) {
-		var created = await _complianceService.CreateSystemAsync(dto);
-		return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+		try {
+			var created = await _complianceService.CreateSystemAsync(dto);
+			return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+		} catch (ArgumentException ex) {
+			return BadRequest(new { error = ex.Message });
+		}
+	}
+
+	[HttpPut("{id}")]
+	public async Task<ActionResult<AiSystem>> Update(int id, [FromBody] CreateAiSystemDto dto) {
+		try {
+			var updated = await _complianceService.UpdateSystemAsync(id, dto);
+			if (updated == null)
+				return NotFound($"Nie znaleziono systemu AI o ID {id}.");
+
+			return Ok(updated);
+		} catch (ArgumentException ex) {
+			return BadRequest(new { error = ex.Message });
+		}
 	}
 
 	[HttpPost("{id}/analyze")]
@@ -42,6 +60,16 @@ public class AiSystemsController : ControllerBase {
 			return NotFound($"Nie znaleziono systemu AI o ID {id}.");
 
 		return Ok(result);
+	}
+
+	// Historia analiz systemu (najnowsze pierwsze), wraz z migawką wejścia i uzasadnieniem
+	[HttpGet("{id}/analyses")]
+	public async Task<ActionResult<IEnumerable<AnalysisResultDto>>> GetAnalyses(int id) {
+		var analyses = await _complianceService.GetAnalysesAsync(id);
+		if (analyses == null)
+			return NotFound($"Nie znaleziono systemu AI o ID {id}.");
+
+		return Ok(analyses);
 	}
 
 	[HttpDelete("{id}")]

@@ -29,6 +29,8 @@ builder.Services.AddCors(options => {
 });
 
 // 4. Serwisy
+// OntologyService jest singletonem: po wczytaniu ontologii graf bazowy jest tylko czytany,
+// a klasyfikacja działa na kopii grafu tworzonej dla każdego żądania.
 builder.Services.AddSingleton<OntologyService>();
 builder.Services.AddScoped<ReasoningEngine>();
 builder.Services.AddScoped<ComplianceService>();
@@ -40,6 +42,10 @@ if (app.Environment.IsDevelopment()) {
 	//app.MapOpenApi();
 	app.UseSwagger();
 	app.UseSwaggerUI();
+
+	// Przy pierwszym uruchomieniu (np. po docker compose up) automatycznie tworzy/aktualizuje schemat bazy.
+	using var scope = app.Services.CreateScope();
+	scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.Migrate();
 }
 
 app.UseHttpsRedirection();

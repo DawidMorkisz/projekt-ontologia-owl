@@ -18,8 +18,27 @@ public class OntologyController : ControllerBase {
 		return Ok(_ontologyService.GetClasses());
 	}
 
+	// Właściwości z rdfs:domain i rdfs:range
 	[HttpGet("properties")]
 	public ActionResult<IEnumerable<OntologyNodeDto>> GetProperties() {
 		return Ok(_ontologyService.GetProperties());
+	}
+
+	// Drzewo hierarchii klas (rdfs:subClassOf)
+	[HttpGet("hierarchy")]
+	public ActionResult<IEnumerable<ClassTreeNodeDto>> GetHierarchy() {
+		return Ok(_ontologyService.GetClassTree());
+	}
+
+	// Pola wyboru formularza: obszary, typy danych, role
+	[HttpGet("options")]
+	public ActionResult<OntologyOptionsDto> GetOptions() {
+		return Ok(_ontologyService.GetOptions());
+	}
+
+	// Osobniki dowolnej klasy, np. api/ontology/individuals/Obligation
+	[HttpGet("individuals/{className}")]
+	public ActionResult<IEnumerable<OntologyOptionDto>> GetIndividuals(string className) {
+		return Ok(_ontologyService.GetIndividualsOf(className));
 	}
 }
