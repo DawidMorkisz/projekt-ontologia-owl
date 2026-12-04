@@ -1,0 +1,37 @@
+1. Brak prawdziwego wnioskowania semantycznego (największy brak merytoryczny)
+Co jest teraz: Klasyfikacja ryzyka odbywa się w C# przez zwykłe if (area.Contains("hr")), a plik .owl służy wyłącznie jako statyczny słownik (wyciągnięcie listy stringów przez SPARQL). Równie dobrze mogłaby tam stać zwykła tabela w SQL.
+
+Czego brakuje: Prawdziwego wnioskowania OWL 2 DL (zdefiniowania aksjomatów równoważności w Protégé, np. HighRiskSystem ≡ AISystem and (hasDomain some HRDomain)), gdzie to silnik wnioskujący (np. wspomniany w opisie HermiT lub reguły wnioskowania na grafie tymczasowym w pamięci dotNetRDF), a nie if w C#, przypisuje klasę ryzyka do instancji systemu AI na podstawie jej relacji.
+
+2. Zbyt uboga i płaska ontologia
+Co jest teraz: 4 klasy główne, 3 relacje i 5 obowiązków na krzyż. Brakuje też wyraźnego rozdzielenia i zamodelowania dwóch aktów prawnych z opisu (AI Act vs RODO) oraz ról podmiotów.
+
+Czego brakuje:
+
+Rozbudowanej taksonomii obszarów zastosowań (Załącznik III AI Act), typów danych (dane zwykłe, szczególne kategorie z Art. 9 RODO, dane biometryczne) oraz ról w łańcuchu AI (Dostawca / Provider vs Podmiot stosujący / Deployer – od tego zależą zupełnie inne obowiązki w AI Act).
+
+Powiązania konkretnych artykułów z aktami prawnymi (Regulation -> Article -> Obligation).
+
+Wykorzystania ograniczeń OWL (aksjomatów someValuesFrom, allValuesFrom, klas rozłącznych DisjointClasses).
+
+3. Brak dynamicznego mapowania wejścia na graf RDF
+Co jest teraz: Formularz we frontendzie wysyła zwykłe teksty ("HR / Rekrutacja"), które w żaden sposób nie są powiązane z identyfikatorami (URI) z ontologii.
+
+Czego brakuje: Pola wyboru w formularzu (obszar, typ danych, rola organizacji) powinny być dynamicznie pobierane z API (ze sparqlowego zapytania o instancje/podklasy w pliku .owl). W trakcie analizy backend powinien w pamięci tworzyć tymczasową instancję AISystem w grafie RDF, przypinać jej wybrane URI relacjami usesData / hasDomain i dopiero na takim grafie uruchamiać wnioskowanie.
+
+4. Brak wyjaśnialności (Explainability / Ścieżka wnioskowania)
+Co jest teraz: Aplikacja zwraca jedynie suchy wynik: „HighRisk + lista 3 obowiązków”. Użytkownik nie wie, dlaczego system wpadł do tej kategorii.
+
+Czego brakuje: Zwrócenia uzasadnienia wyprowadzonego z ontologii (np. „Zaklasyfikowano jako HighRisk, ponieważ system działa w obszarze [HR], który podlega pod [Załącznik III pkt 4 AI Act], oraz przetwarza [Dane biometryczne]”). To kluczowa zaleta technologii semantycznych nad zwykłymi algorytmami.
+
+5. Brak eksploracji wiedzy w przeglądarce ontologii
+Co jest teraz: Dwie płaskie listy (<ul>) z nazwą klasy i jej URI.
+
+Czego brakuje: W opisie założyłeś „przeglądanie ontologii, jej klas, właściwości i relacji oraz eksplorowanie wiedzy”. Brakuje chociażby widoku hierarchii dziedziczenia (drzewka podklas rdfs:subClassOf), podglądu powiązań (jaka klasa jest dziedziną rdfs:domain, a jaka zakresem rdfs:range danej relacji) lub prostego grafu/tabeli powiązań między regulacjami a obowiązkami.
+
+6. Nieużywane elementy z Twojego opisu projektu
+Organizacje (Multi-tenancy): W opisie wspomniałeś o przechowywaniu organizacji w PostgreSQL – obecnie tabela AiSystems wisi w próżni bez encji Organization.
+
+Podgląd historii analiz: Tabela AnalysisHistories zapisuje wyniki w bazie, ale we frontendzie nie ma żadnego widoku ani podglądu poprzednich analiz dla danego systemu (np. jak zmienił się wynik po aktualizacji parametrów systemu).
+
+Konteneryzacja (docker-compose.yml): Brakuje pliku docker-compose.yml, który jednym poleceniem podnosi bazę PostgreSQL (i ewentualnie backend/frontend).
